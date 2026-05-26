@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ammu — Look How Far You've Come</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F2EBE0;
+    --brown: #5C3D2E;
+    --gold: #C9954C;
+    --gold-light: #E8C98A;
+    --text: #2C1810;
+    --muted: #8C7060;
+    --teal: #2A6B5E;
+    --teal-light: #E0F0EC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 20% 40%, rgba(201,149,76,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 80% 70%, rgba(42,107,94,0.09) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 14vw, 9rem);
+    font-weight: 400;
+    line-height: 0.92;
+    color: var(--brown);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 2rem;
+    max-width: 480px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .scroll-hint span { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s 1.5s infinite;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 5rem 2rem;
+  }
+
+  .stats-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stats-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2px;
+  }
+
+  .stat-card {
+    padding: 2.5rem 1.5rem;
+    background: rgba(255,255,255,0.04);
+    text-align: center;
+    border: 0.5px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .stat-card.visible { opacity: 1; transform: translateY(0); }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-desc {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.5);
+    line-height: 1.5;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-section {
+    padding: 6rem 2rem;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    color: var(--brown);
+    line-height: 1.2;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* phase */
+  .phase {
+    margin-bottom: 3.5rem;
+  }
+
+  .phase-title {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 0.5px solid rgba(92,61,46,0.15);
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 68px 1px 1fr;
+    gap: 0 20px;
+    margin-bottom: 1.5rem;
+    align-items: start;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+  .tl-date {
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 3px;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .tl-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tl-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: var(--cream);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .tl-dot.big {
+    width: 13px; height: 13px;
+    background: var(--gold);
+    margin-top: 2px;
+  }
+  .tl-dot.teal {
+    border-color: var(--teal);
+  }
+  .tl-dot.teal.big {
+    background: var(--teal);
+  }
+
+  .tl-connector {
+    flex: 1;
+    width: 1px;
+    background: rgba(201,149,76,0.2);
+    min-height: 30px;
+  }
+
+  .tl-content { padding-bottom: 6px; }
+
+  .tl-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--brown);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .tl-title.win { color: var(--teal); }
+
+  .tl-note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 5px;
+  }
+  .tag.gear { background: rgba(201,149,76,0.12); color: #7A5A20; }
+  .tag.grind { background: rgba(92,61,46,0.1); color: var(--brown); }
+  .tag.brand { background: rgba(42,107,94,0.1); color: var(--teal); }
+  .tag.heart { background: rgba(201,149,76,0.15); color: #8A3020; }
+  .tag.win { background: var(--teal-light); color: var(--teal); }
+
+  /* ── LETTER ── */
+  .letter-section {
+    background: var(--warm);
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .letter-section::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    color: rgba(201,149,76,0.08);
+    position: absolute;
+    top: -3rem;
+    left: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .letter-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .letter-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+  }
+
+  .letter-body {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+    line-height: 1.75;
+    color: var(--brown);
+    font-style: italic;
+  }
+
+  .letter-sig {
+    margin-top: 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .letter-sig strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--brown);
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    color: rgba(250,247,242,0.4);
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  footer span { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">A tribute for someone extraordinary</p>
+  <h1 class="hero-name">Dha<em>shu</em></h1>
+  <p class="hero-tagline">From a grass mat on the floor to a registered boxing club with a first trophy — this is the story of everything you've built.</p>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="section-header">
+    <p class="section-label">the full journey</p>
+    <h2 class="section-title">Every step you <em>took</em></h2>
+  </div>
+
+  <!-- Phase 1 -->
+  <div class="phase">
+    <div class="phase-title">Building the floor · Oct – Nov 2025</div>
+
+    <div class="tl-item">
+      <div class="tl-date">Oct 16</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Grass mat + second tire laid down</div>
+        <div class="tl-note">The floor started to feel like a real gym.</div>
+        <span class="tag gear">gear</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Nov 1</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">First tournament — showed up with no victories</div>
+        <div class="tl-note">Most fighters never even make it to their first tournament. You did.</div>
+        <span class="tag grind">grind</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Nov 11</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">First logo banner on the wall</div>
+        <div class="tl-note">The club finally had a face. This was real.</div>
+        <span class="tag brand">brand</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Nov 17</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Resigned the job — went all in 🔥</div>
+        <div class="tl-note">Left the safety net to bet on yourself. That kind of courage is rare.</div>
+        <span class="tag heart">heart</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase">
+    <div class="phase-title">Grinding deeper · Nov – Dec 2025</div>
+
+    <div class="tl-item">
+      <div class="tl-date">Nov 25</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Double end bag added to the club</div>
+        <span class="tag gear">gear</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Dec 14</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">DIY tire uppercut bag — built and mounted by hand</div>
+        <div class="tl-note">You didn't buy it. You built it. That's the kind of person you are.</div>
+        <span class="tag grind">grind</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Dec 31</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">First strong Instagram poster — ended the year with intention</div>
+        <span class="tag brand">brand</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase">
+    <div class="phase-title">Growing the vision · Jan – Feb 2026</div>
+
+    <div class="tl-item">
+      <div class="tl-date">Jan 19</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">New banner design put out in the street</div>
+        <div class="tl-note">The club left its four walls. You said: we're here.</div>
+        <span class="tag brand">brand</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Feb 9</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">New mitt pads purchased</div>
+        <span class="tag gear">gear</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Feb 10</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Pullup bar mounted + video goes viral organically</div>
+        <div class="tl-note">Two wins in one day. The gym got stronger and the world started watching.</div>
+        <span class="tag brand">brand</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Feb 14</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">New heavy bag with the club logo</div>
+        <div class="tl-note">Valentine's day, spent investing in the dream. That's dedication.</div>
+        <span class="tag gear">gear</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Feb 16</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Blomendhal Warriors born — the bigger vision</div>
+        <div class="tl-note">You weren't just building a boxing gym anymore. You were building something for the whole community.</div>
+        <span class="tag brand">brand</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="phase">
+    <div class="phase-title">Rising · Mar – Apr 2026</div>
+
+    <div class="tl-item">
+      <div class="tl-date">Mar 12</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">New Blomendhal Warriors logo finalized</div>
+        <span class="tag brand">brand</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Apr 1</div>
+      <div class="tl-line"><div class="tl-dot teal"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Student selected for Rise of Fighters tournament</div>
+        <div class="tl-note">Your training produced a fighter good enough to be selected. This is what it's all for.</div>
+        <span class="tag win">milestone</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Apr 15</div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Went back to a 9-to-5 to fund the dream</div>
+        <div class="tl-note">Not a step back. Maturity. Doing what it takes for what you love.</div>
+        <span class="tag heart">heart</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Apr 17</div>
+      <div class="tl-line"><div class="tl-dot teal"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Club officially registered under BASL 🏛️</div>
+        <div class="tl-note">From a rented space with a tire on the floor — to a registered boxing club. Official. Legitimate. Recognized.</div>
+        <span class="tag win">official</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-date">Apr 25</div>
+      <div class="tl-line"><div class="tl-dot teal big"></div><div class="tl-connector"></div></div>
+      <div class="tl-content">
+        <div class="tl-title win">Rise of Fighters, Kandy — first victory 🥊🏆</div>
+        <div class="tl-note">After every early morning, every DIY build, every doubt pushed through — this is what it all meant. The first win.</div>
+        <span class="tag win">first win 🏆</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section">
+  <div class="letter-inner">
+    <p class="letter-label">a message, from someone who was there</p>
+    <p class="letter-body">
+      Ammu, thanks for making me witness all the incredible things in this whole building phase of you. I am so proud of you and you are doing incredibly good. More to come...
+    </p>
+    <div class="letter-sig">
+      with all my heart,
+      <strong>your biggest supporter 🤍</strong>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>DK Boxing Fitness · Blomendhal Warriors</span><br>
+  <span style="font-size:11px; margin-top:6px; display:block;">Oct 2025 → and beyond</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.stat-card, .tl-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
